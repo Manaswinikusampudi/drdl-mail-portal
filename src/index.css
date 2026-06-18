@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Deep "command console" backdrop (dark) */
+html.dark body {
+  background-color: #0A192F;
+  color: #E6F0F6;
+  background-image:
+    radial-gradient(900px 480px at 88% -8%, rgba(100,255,218,0.10), transparent 60%),
+    radial-gradient(760px 520px at -6% 4%, rgba(91,168,255,0.10), transparent 55%),
+    linear-gradient(to right, rgba(35,53,84,0.30) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35,53,84,0.30) 1px, transparent 1px);
+  background-size: auto, auto, 46px 46px, 46px 46px;
+  background-attachment: fixed;
+}
+
+/* Light mode */
+html:not(.dark) body {
+  background-color: #F5F7FA;
+  color: #0A192F;
+  background-image:
+    radial-gradient(820px 460px at 90% -10%, rgba(11,197,160,0.10), transparent 60%),
+    linear-gradient(to right, rgba(10,25,47,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10,25,47,0.05) 1px, transparent 1px);
+  background-size: auto, 46px 46px, 46px 46px;
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(100,255,218,0.18); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100,255,218,0.32); background-clip: content-box; }
+html:not(.dark) ::-webkit-scrollbar-thumb { background: rgba(10,25,47,0.18); background-clip: content-box; }
+
+*:focus-visible { outline: 2px solid #64FFDA; outline-offset: 2px; border-radius: 6px; }
+::selection { background: rgba(100,255,218,0.30); color: inherit; }
+
+@layer components {
+  .glass {
+    @apply bg-panel/70 backdrop-blur-xl border border-white/[0.06];
+  }
+  html:not(.dark) .glass { @apply bg-white border-slate-200/80; }
+
+  .eyebrow {
+    @apply font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-aqua;
+  }
+  html:not(.dark) .eyebrow { color: #0BC5A0; }
+
+  .hairline { @apply border-slateline; }
+  html:not(.dark) .hairline { @apply border-slate-200; }
+
+  .data { @apply font-mono tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
